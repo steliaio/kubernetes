@@ -164,10 +164,6 @@ func NewStaticPolicyOptions(policyOptions map[string]string) (StaticPolicyOption
 		return opts, fmt.Errorf("static policy options %s and %s can not be used at the same time", PreferAlignByUnCoreCacheOption, DistributeCPUsAcrossCoresOption)
 	}
 
-	if opts.PreferAlignByUncoreCacheOption && opts.DistributeCPUsAcrossNUMA {
-		return opts, fmt.Errorf("static policy options %s and %s can not be used at the same time", PreferAlignByUnCoreCacheOption, DistributeCPUsAcrossNUMAOption)
-	}
-
 	return opts, nil
 }
 
